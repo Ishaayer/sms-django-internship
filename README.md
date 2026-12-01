@@ -7,4 +7,3 @@ The Django project is organized into different files and folders, with each havi
 - wsgi.py – This file helps connect the Django project with web servers when deploying the application.
 - init.py – This file tells Python that the project folder is a package so that its files can be imported when needed.
 - manage.py – I use this file to perform different Django tasks, such as running the server, creating apps, and managing database migrations.
-- students/ – This folder contains the main features of my Student Management System, including adding, viewing, updating, and deleting student information.
