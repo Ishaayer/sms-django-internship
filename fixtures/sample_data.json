@@ -1,0 +1,698 @@
+[
+{
+  "model": "departments.department",
+  "pk": 1,
+  "fields": {
+    "name": "isha",
+    "code": "45",
+    "description": "ghhhh",
+    "created_at": "2026-12-01T16:27:21.667Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 2,
+  "fields": {
+    "name": "Computer Science",
+    "code": "C042",
+    "description": "This is CS department.",
+    "created_at": "2026-12-01T16:56:54.999Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 3,
+  "fields": {
+    "name": "Business Administration",
+    "code": "B043",
+    "description": "This is BA department",
+    "created_at": "2026-12-01T16:57:56.144Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 4,
+  "fields": {
+    "name": "Electrical Engineering",
+    "code": "E044",
+    "description": "This is EE department.",
+    "created_at": "2026-12-01T16:58:35.788Z"
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 5,
+  "fields": {
+    "name": "Mathematics",
+    "code": "M045",
+    "description": "This is Math department.",
+    "created_at": "2026-12-01T16:59:04.954Z"
+  }
+},
+{
+  "model": "students.student",
+  "pk": 1,
+  "fields": {
+    "full_name": "Mahin Bogati",
+    "email": "mahin@gmail.com",
+    "roll_number": "1",
+    "department": 2,
+    "date_of_birth": "2026-12-01",
+    "phone": "9800000000",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:01:05.183Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 2,
+  "fields": {
+    "full_name": "Shreya Thakuree",
+    "email": "shreya@gmail.com",
+    "roll_number": "2",
+    "department": 2,
+    "date_of_birth": "2026-04-14",
+    "phone": "9870000000",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:01:59.561Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 3,
+  "fields": {
+    "full_name": "Owin hemston",
+    "email": "hemston@gmail.com",
+    "roll_number": "3",
+    "department": 2,
+    "date_of_birth": "2026-05-13",
+    "phone": "9778000000",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:02:58.312Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 4,
+  "fields": {
+    "full_name": "Priyanka Khatri",
+    "email": "khatri@gmail.com",
+    "roll_number": "56",
+    "department": 3,
+    "date_of_birth": "2025-09-10",
+    "phone": "98776666666",
+    "profile_image": "students/Cozy_Code_Study_Dreams.png",
+    "joined_at": "2026-12-01T17:05:07.818Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 5,
+  "fields": {
+    "full_name": "Rehan Awasthi",
+    "email": "113@gmail.com",
+    "roll_number": "57",
+    "department": 3,
+    "date_of_birth": "2026-06-12",
+    "phone": "990000000",
+    "profile_image": "students/Cozy_Code_Study_Dreams_AUapqYR.png",
+    "joined_at": "2026-12-01T17:07:02.472Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 6,
+  "fields": {
+    "full_name": "Liam",
+    "email": "liam@gmail.com",
+    "roll_number": "58",
+    "department": 3,
+    "date_of_birth": "2026-02-11",
+    "phone": "870000000",
+    "profile_image": "students/Cozy_Code_Study_Dreams_tMYw6Wf.png",
+    "joined_at": "2026-12-01T17:07:51.961Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 7,
+  "fields": {
+    "full_name": "Rihana",
+    "email": "rhhh@gmail.com",
+    "roll_number": "81",
+    "department": 4,
+    "date_of_birth": "2026-06-10",
+    "phone": "98000000700",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:08:34.482Z",
+    "is_active": false
+  }
+},
+{
+  "model": "students.student",
+  "pk": 8,
+  "fields": {
+    "full_name": "vivaan",
+    "email": "v@gmail.com",
+    "roll_number": "90",
+    "department": 4,
+    "date_of_birth": "2024-09-12",
+    "phone": "",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:09:15.385Z",
+    "is_active": false
+  }
+},
+{
+  "model": "students.student",
+  "pk": 9,
+  "fields": {
+    "full_name": "Evan",
+    "email": "shg@gmail.com",
+    "roll_number": "9",
+    "department": 4,
+    "date_of_birth": "2025-10-06",
+    "phone": "",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:09:48.743Z",
+    "is_active": false
+  }
+},
+{
+  "model": "students.student",
+  "pk": 10,
+  "fields": {
+    "full_name": "Kenya",
+    "email": "khhh@gmail.com",
+    "roll_number": "8",
+    "department": 5,
+    "date_of_birth": "2026-08-05",
+    "phone": "0999000000",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:10:26.722Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 11,
+  "fields": {
+    "full_name": "Harsita",
+    "email": "sh78g@gmail.com",
+    "roll_number": "78",
+    "department": 5,
+    "date_of_birth": "2026-12-15",
+    "phone": "",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:11:01.764Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 12,
+  "fields": {
+    "full_name": "Muniach",
+    "email": "Mk1@gmail.com",
+    "roll_number": "7",
+    "department": 5,
+    "date_of_birth": "2026-12-07",
+    "phone": "980000008",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:11:36.511Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 13,
+  "fields": {
+    "full_name": "Neha",
+    "email": "566@gmail.com",
+    "roll_number": "5",
+    "department": 5,
+    "date_of_birth": "2023-11-08",
+    "phone": "56777777777",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:12:37.286Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 14,
+  "fields": {
+    "full_name": "uhhhh",
+    "email": "ehh@gmail.com",
+    "roll_number": "67",
+    "department": 4,
+    "date_of_birth": "2026-06-10",
+    "phone": "456666",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:13:26.150Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 15,
+  "fields": {
+    "full_name": "Carina",
+    "email": "car@gmail.com",
+    "roll_number": "46",
+    "department": 2,
+    "date_of_birth": "2025-06-12",
+    "phone": "455",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:14:02.857Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 16,
+  "fields": {
+    "full_name": "Monika",
+    "email": "Munu@gmail.com",
+    "roll_number": "78899999",
+    "department": 3,
+    "date_of_birth": "2026-02-13",
+    "phone": "6788900000",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:14:32.335Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 17,
+  "fields": {
+    "full_name": "Jiyan",
+    "email": "jiun@gmail.com",
+    "roll_number": "70",
+    "department": 3,
+    "date_of_birth": "2025-11-13",
+    "phone": "76890555",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:15:19.863Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 18,
+  "fields": {
+    "full_name": "Fatima",
+    "email": "fatiha@gmail.com",
+    "roll_number": "36",
+    "department": 4,
+    "date_of_birth": "2024-10-17",
+    "phone": "50000000000",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:16:01.177Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 19,
+  "fields": {
+    "full_name": "Farhana",
+    "email": "fary@gmail.com",
+    "roll_number": "4568900000",
+    "department": 5,
+    "date_of_birth": "2026-04-07",
+    "phone": "566777",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:16:31.679Z",
+    "is_active": true
+  }
+},
+{
+  "model": "students.student",
+  "pk": 20,
+  "fields": {
+    "full_name": "Logan",
+    "email": "logan@gmail.com",
+    "roll_number": "82",
+    "department": 4,
+    "date_of_birth": "2026-07-08",
+    "phone": "5467777777",
+    "profile_image": "",
+    "joined_at": "2026-12-01T17:17:15.375Z",
+    "is_active": true
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 1,
+  "fields": {
+    "title": "Computer Network",
+    "code": "C0421",
+    "department": 2,
+    "description": "This course contains all about computer network.",
+    "credit_hours": 3,
+    "created_at": "2026-12-01T17:18:54.077Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 2,
+  "fields": {
+    "title": "Database",
+    "code": "C0422",
+    "department": 2,
+    "description": "This contains about CDUD operations",
+    "credit_hours": 3,
+    "created_at": "2026-12-01T17:19:24.440Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 3,
+  "fields": {
+    "title": "Basic Electrical",
+    "code": "E0441",
+    "department": 4,
+    "description": "This contains about wiring.",
+    "credit_hours": 4,
+    "created_at": "2026-12-01T17:20:28.600Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 4,
+  "fields": {
+    "title": "Electrical Engineering",
+    "code": "E0442",
+    "department": 4,
+    "description": "This contains about machines and how they operate.",
+    "credit_hours": 3,
+    "created_at": "2026-12-01T17:21:02.194Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 5,
+  "fields": {
+    "title": "Statistics",
+    "code": "M0451",
+    "department": 5,
+    "description": "This contains mean, median ,S.D, Variance.",
+    "credit_hours": 2,
+    "created_at": "2026-12-01T17:21:40.677Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 6,
+  "fields": {
+    "title": "Probablity",
+    "code": "M0452",
+    "department": 5,
+    "description": "This contains probability",
+    "credit_hours": 5,
+    "created_at": "2026-12-01T17:22:15.883Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 7,
+  "fields": {
+    "title": "Finance",
+    "code": "B0431",
+    "department": 3,
+    "description": "This contains about finances.",
+    "credit_hours": 2,
+    "created_at": "2026-12-01T17:22:45.225Z"
+  }
+},
+{
+  "model": "courses.course",
+  "pk": 8,
+  "fields": {
+    "title": "Account",
+    "code": "B0432",
+    "department": 3,
+    "description": "This contains about accounting.",
+    "credit_hours": 4,
+    "created_at": "2026-12-01T17:23:18.410Z"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 1,
+  "fields": {
+    "student": 19,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:26:45.229Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 3,
+  "fields": {
+    "student": 15,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:27:07.600Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 4,
+  "fields": {
+    "student": 9,
+    "course": 2,
+    "enrolled_at": "2026-12-01T17:27:18.867Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 5,
+  "fields": {
+    "student": 9,
+    "course": 3,
+    "enrolled_at": "2026-12-01T17:27:39.291Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 6,
+  "fields": {
+    "student": 9,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:27:48.784Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 7,
+  "fields": {
+    "student": 19,
+    "course": 7,
+    "enrolled_at": "2026-12-01T17:28:28.698Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 8,
+  "fields": {
+    "student": 10,
+    "course": 7,
+    "enrolled_at": "2026-12-01T17:28:38.519Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 9,
+  "fields": {
+    "student": 18,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:28:46.580Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 10,
+  "fields": {
+    "student": 11,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:28:53.744Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 11,
+  "fields": {
+    "student": 17,
+    "course": 2,
+    "enrolled_at": "2026-12-01T17:29:01.448Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 12,
+  "fields": {
+    "student": 10,
+    "course": 3,
+    "enrolled_at": "2026-12-01T17:29:09.622Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 13,
+  "fields": {
+    "student": 6,
+    "course": 7,
+    "enrolled_at": "2026-12-01T17:29:18.439Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 15,
+  "fields": {
+    "student": 5,
+    "course": 2,
+    "enrolled_at": "2026-12-01T17:30:01.512Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 16,
+  "fields": {
+    "student": 14,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:35:03.369Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 17,
+  "fields": {
+    "student": 17,
+    "course": 7,
+    "enrolled_at": "2026-12-01T17:35:11.664Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 18,
+  "fields": {
+    "student": 15,
+    "course": 3,
+    "enrolled_at": "2026-12-01T17:35:31.156Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 19,
+  "fields": {
+    "student": 10,
+    "course": 2,
+    "enrolled_at": "2026-12-01T17:35:39.130Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 20,
+  "fields": {
+    "student": 1,
+    "course": 7,
+    "enrolled_at": "2026-12-01T17:35:51.612Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 21,
+  "fields": {
+    "student": 16,
+    "course": 5,
+    "enrolled_at": "2026-12-01T17:36:00.326Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 22,
+  "fields": {
+    "student": 13,
+    "course": 6,
+    "enrolled_at": "2026-12-01T17:36:10.456Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 23,
+  "fields": {
+    "student": 3,
+    "course": 5,
+    "enrolled_at": "2026-12-01T17:36:19.871Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 24,
+  "fields": {
+    "student": 14,
+    "course": 6,
+    "enrolled_at": "2026-12-01T17:36:30.310Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 25,
+  "fields": {
+    "student": 7,
+    "course": 1,
+    "enrolled_at": "2026-12-01T17:36:38.102Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 26,
+  "fields": {
+    "student": 1,
+    "course": 3,
+    "enrolled_at": "2026-12-01T17:36:53.514Z",
+    "status": "enrolled"
+  }
+},
+{
+  "model": "courses.enrollment",
+  "pk": 27,
+  "fields": {
+    "student": 3,
+    "course": 7,
+    "enrolled_at": "2026-12-01T17:37:03.474Z",
+    "status": "enrolled"
+  }
+}
+]
