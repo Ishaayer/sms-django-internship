@@ -1,5 +1,8 @@
 from django.urls import path
-app_name = "courses" # use "students" and "courses" in the other two apps
+from . import views
+
+app_name = "courses"
+
 urlpatterns = [
- 
+    path("", views.course_list, name="list"),
 ]

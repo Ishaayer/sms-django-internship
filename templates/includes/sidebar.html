@@ -1,0 +1,33 @@
+<aside id="sidebar"
+       class="hidden md:block w-56 bg-white border-r border-gray-200 p-5">
+
+    <h3 class="text-lg font-bold text-gray-700 mb-5">
+        Navigation
+    </h3>
+
+    <ul class="space-y-3">
+
+        <li>
+            <a href="{% url 'students:list' %}"
+               class="block p-3 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                Students
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'departments:list' %}"
+               class="block p-3 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                Departments
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'courses:list' %}"
+               class="block p-3 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+                Courses
+            </a>
+        </li>
+
+    </ul>
+
+</aside>

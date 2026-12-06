@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Student Management System{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="min-h-screen flex flex-col">
+
+        {% include "includes/navbar.html" %}
+
+        <div class="flex flex-1">
+
+            {% include "includes/sidebar.html" %}
+
+            <main class="flex-1 p-6">
+                {% block content %}
+                {% endblock %}
+            </main>
+
+        </div>
+
+        {% include "includes/footer.html" %}
+
+    </div>
+
+    <script src="{% static 'js/app.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

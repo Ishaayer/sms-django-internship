@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+
+{% block title %}Course List{% endblock %}
+
+{% block content %}
+
+<div class="mb-6">
+    <h2 class="text-2xl font-bold">Courses</h2>
+    <p class="text-gray-500 mt-1">Available courses in the system</p>
+</div>
+
+{% if courses %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        {% for course in courses %}
+            <div class="rounded-xl bg-white p-5 shadow hover:shadow-md">
+
+                <h3 class="text-lg font-bold text-indigo-700 mb-2">
+                    {{ course.title }}
+                </h3>
+
+                <p class="text-sm text-gray-500 mb-2">
+                    Course Code: {{ course.code }}
+                </p>
+
+                <p class="text-gray-700 mb-2">
+                    Department: {{ course.department.name }}
+                </p>
+
+                <p class="text-gray-700">
+                    Credit Hours: {{ course.credit_hours }}
+                </p>
+
+            </div>
+        {% endfor %}
+
+    </div>
+{% else %}
+    <p class="rounded-lg bg-white p-5 shadow">
+        No courses found.
+    </p>
+{% endif %}
+
+{% endblock %}
