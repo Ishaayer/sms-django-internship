@@ -1,3 +1,5 @@
+# Week-1 ReadMe:
+
 # Student Management System
 
 ## 1. Project Description
@@ -105,3 +107,19 @@ Connects students and courses and stores enrollment details, including enrollmen
 - Added different course credit values.
 - Used different enrollment statuses.
 - Verified the records and relationships through Django Admin.
+
+
+
+#Week-2 README:
+
+
+## Responsive Layout Testing
+
+### 375px
+![375px](C:\Users\A S U S\OneDrive\Desktop\sms_project\docs\screenshot_week2\375_ss.png)
+
+### 768px
+![768px](C:\Users\A S U S\OneDrive\Desktop\sms_project\docs\screenshot_week2\768_ss.png)
+
+### 1280px
+![1280px](C:\Users\A S U S\OneDrive\Desktop\sms_project\docs\screenshot_week2\1280_ss.png)
