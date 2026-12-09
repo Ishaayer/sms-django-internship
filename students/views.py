@@ -1,13 +1,40 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student
 from departments.models import Department
+from django.db.models import Q
 
 
 def student_list(request):
-    students = Student.objects.select_related("department").all()
+    query = request.GET.get("q", "")
+    department_id = request.GET.get("department", "")
+
+    students = Student.objects.select_related("department")
+
+    # Search by name, email, or roll number
+    if query:
+        students = students.filter(
+            Q(full_name__icontains=query) |
+            Q(email__icontains=query) |
+            Q(roll_number__icontains=query)
+        )
+
+    # Filter by department
+    if department_id:
+        students = students.filter(department_id=department_id)
+
+    students = students.order_by("full_name")
+
+    total_students = Student.objects.count()
+    departments = Department.objects.all()
+
     return render(request, "students/student_list.html", {
-        "students": students
+        "students": students,
+        "total_students": total_students,
+        "departments": departments,
+        "query": query,
+        "selected_department": department_id,
     })
+
 
 
 def student_create(request):

@@ -263,3 +263,6 @@ def a12():
     ).annotate(
         average_credit_hours=Avg("credit_hours")
     )
+if __name__ == "__main__":
+    print("A8 query count:", count_queries(a8))
+    print("A9 query count:", count_queries(a9))
