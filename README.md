@@ -116,10 +116,10 @@ Connects students and courses and stores enrollment details, including enrollmen
 ## Responsive Layout Testing
 
 ### 375px
-![375px](C:\Users\A S U S\OneDrive\Desktop\sms_project\docs\screenshot_week2\375_ss.png)
+![375px](docs/screenshot_week2/375_ss.png)
 
 ### 768px
-![768px](C:\Users\A S U S\OneDrive\Desktop\sms_project\docs\screenshot_week2\768_ss.png)
+![768px](docs/screenshot_week2/768_ss.png)
 
 ### 1280px
-![1280px](C:\Users\A S U S\OneDrive\Desktop\sms_project\docs\screenshot_week2\1280_ss.png)
+![1280px](docs/screenshot_week2/1280_ss.png)
