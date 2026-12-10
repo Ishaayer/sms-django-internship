@@ -59,7 +59,8 @@
         <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
         <p><strong>Date of Birth:</strong> {{ student.date_of_birth }}</p>
         <p><strong>Phone:</strong> {{ student.phone|default:"Not provided" }}</p>
-        <p><strong>Department:</strong> {{ student.department.name }}</p>
+        <p><strong>Department:</strong> {{ student.department.name }} ({{ student.department.code }})</p>
+        <p><strong>Description:</strong> {{ student.department.description }}</p>
         <p><strong>Joined At:</strong> {{ student.joined_at|date:"M d, Y" }}</p>
 
     </div>
@@ -78,7 +79,7 @@
 
     <h3 class="text-xl font-bold mb-4">Course Enrollments</h3>
 
-    {% with enrollments=student.enrollments.all %}
+    {% with enrollments=enrollments %}
 
         {% if enrollments %}
             <div class="overflow-x-auto">
