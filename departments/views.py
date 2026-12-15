@@ -1,7 +1,11 @@
 
-from django.shortcuts import render, redirect
+from django.contrib import messages
 from django.db.models import Count
+from django.db.models.deletion import ProtectedError
+from django.shortcuts import render, redirect, get_object_or_404
+
 from .models import Department
+from .forms import DepartmentForm
 
 
 def department_list(request):
@@ -16,51 +20,83 @@ def department_list(request):
 
 
 def department_create(request):
-    errors = {}
-
-    values = {
-        "name": "",
-        "code": "",
-        "description": "",
-    }
-
     if request.method == "POST":
-        values = {
-            "name": request.POST.get("name", "").strip(),
-            "code": request.POST.get("code", "").strip(),
-            "description": request.POST.get("description", "").strip(),
-        }
+        form = DepartmentForm(request.POST)
 
-        name = values["name"]
-        code = values["code"]
-
-        # Validate department name
-        if not name:
-            errors["name"] = "Name is required."
-        elif len(name) > 100:
-            errors["name"] = "Name cannot exceed 100 characters."
-        elif Department.objects.filter(name__iexact=name).exists():
-            errors["name"] = "A department with this name already exists."
-
-        # Validate department code
-        if not code:
-            errors["code"] = "Code is required."
-        elif len(code) > 20:
-            errors["code"] = "Code cannot exceed 20 characters."
-        elif Department.objects.filter(code__iexact=code).exists():
-            errors["code"] = "A department with this code already exists."
-
-        # Create department if there are no errors
-        if not errors:
-            Department.objects.create(
-                name=name,
-                code=code,
-                description=values["description"],
-            )
-
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Department created successfully.")
             return redirect("departments:list")
+    else:
+        form = DepartmentForm()
 
     return render(request, "departments/department_form.html", {
-        "errors": errors,
-        "values": values,
+        "form": form
     })
+
+
+
+def department_detail(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+
+    students = department.students.all().order_by("full_name")
+    courses = department.courses.all().order_by("title")
+
+    return render(request, "departments/department_detail.html", {
+        "department": department,
+        "students": students,
+        "courses": courses,
+    })
+
+
+
+def department_update(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+
+    if request.method == "POST":
+        form = DepartmentForm(request.POST, instance=department)
+
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Department updated successfully.")
+            return redirect("departments:detail", pk=department.pk)
+    else:
+        form = DepartmentForm(instance=department)
+
+    return render(request, "departments/department_form.html", {
+        "form": form,
+        "department": department
+    })
+
+
+
+def department_delete(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+
+    if request.method == "POST":
+        try:
+            department.delete()
+        except ProtectedError:
+            messages.error(
+                request,
+                f"Cannot delete {department.name}: students are still assigned to it."
+            )
+            return redirect("departments:detail", pk=department.pk)
+
+        messages.success(
+            request,
+            f"Department {department.name} was deleted."
+        )
+        return redirect("departments:list")
+
+    context = {
+        "department": department,
+        "student_count": department.students.count(),
+        "course_count": department.courses.count(),
+    }
+
+    return render(
+        request,
+        "departments/department_confirm_delete.html",
+        context
+    )

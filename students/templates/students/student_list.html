@@ -19,22 +19,20 @@
     </a>
 </div>
 
-<!-- Search and Filter Form -->
+<!-- Search, Filter and Sort Form -->
 <form method="GET" class="bg-white p-4 rounded-xl shadow mb-6">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
 
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         {{ form.q }}
-
         {{ form.department }}
-
         {{ form.status }}
-
+        {{ form.sort }}
     </div>
 
     <div class="flex gap-3 mt-4">
         <button type="submit"
                 class="rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700">
-            Search
+            Apply Filters
         </button>
 
         <a href="{% url 'students:list' %}"
@@ -42,11 +40,11 @@
             Reset
         </a>
     </div>
+
 </form>
 
 <!-- Student Table -->
 <div class="bg-white shadow rounded-xl overflow-x-auto">
-
     <table class="min-w-full divide-y divide-gray-200 text-left">
 
         <thead class="bg-gray-100">
@@ -63,7 +61,8 @@
 
         <tbody class="divide-y divide-gray-200">
 
-            {% for student in students %}
+            {% for student in page_obj %}
+
                 <tr class="hover:bg-slate-50">
 
                     <td class="p-3">
@@ -105,13 +104,20 @@
                            class="text-indigo-600 hover:underline">
                             Edit
                         </a>
+                        |
+                        <a href="{% url 'students:delete' student.pk %}"
+                           class="text-red-600 hover:underline">
+                            Delete
+                        </a>
                     </td>
 
                 </tr>
+
             {% empty %}
+
                 <tr>
                     <td colspan="7" class="p-4 text-center text-gray-500">
-                        No students found.
+                        No students match your filters.
 
                         <a href="{% url 'students:list' %}"
                            class="text-indigo-600 hover:underline">
@@ -119,11 +125,14 @@
                         </a>
                     </td>
                 </tr>
+
             {% endfor %}
 
         </tbody>
     </table>
-
 </div>
+
+<!-- Pagination -->
+{% include "includes/pagination.html" %}
 
 {% endblock %}

@@ -5,7 +5,7 @@
 
 {% block content %}
 
-<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <h2 class="text-2xl font-bold">Departments</h2>
 
     <a href="{% url 'departments:create' %}"
@@ -15,16 +15,16 @@
 </div>
 
 {% if departments %}
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
         {% for department in departments %}
             <div class="rounded-xl bg-white p-5 shadow hover:shadow-md">
 
-                <h3 class="text-lg font-bold text-indigo-700 mb-2">
+                <h3 class="mb-2 text-lg font-bold text-indigo-700">
                     {{ department.name }}
                 </h3>
 
-                <p class="text-sm text-gray-500 mb-2">
+                <p class="mb-2 text-sm text-gray-500">
                     Code: {{ department.code }}
                 </p>
 
@@ -35,6 +35,23 @@
                 <div class="mt-4 border-t pt-3">
                     <p>Students: {{ department.student_count }}</p>
                     <p>Courses: {{ department.course_count }}</p>
+                </div>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <a href="{% url 'departments:detail' department.pk %}"
+                       class="rounded bg-blue-600 px-3 py-2 text-sm text-white">
+                        View
+                    </a>
+
+                    <a href="{% url 'departments:update' department.pk %}"
+                       class="rounded bg-indigo-600 px-3 py-2 text-sm text-white">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'departments:delete' department.pk %}"
+                       class="rounded bg-red-600 px-3 py-2 text-sm text-white">
+                        Delete
+                    </a>
                 </div>
 
             </div>

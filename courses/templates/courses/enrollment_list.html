@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enrollment List{% endblock %}
+
+{% block content %}
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h1 class="text-2xl font-bold">Enrollments</h1>
+        <p class="mt-1 text-gray-500">Manage student course enrollments</p>
+    </div>
+
+    <a href="{% url 'courses:enrollment_create' %}"
+       class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+        + Add Enrollment
+    </a>
+</div>
+
+<div class="overflow-x-auto rounded-xl bg-white shadow">
+
+    <table class="w-full text-left text-sm">
+        <thead class="bg-gray-100 text-gray-700">
+            <tr>
+                <th class="px-4 py-3">Student</th>
+                <th class="px-4 py-3">Course</th>
+                <th class="px-4 py-3">Enrolled At</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for enrollment in enrollments %}
+                <tr class="border-t">
+                    <td class="px-4 py-3">
+                        {{ enrollment.student.full_name }}
+                    </td>
+
+                    <td class="px-4 py-3">
+                        {{ enrollment.course.title }}
+                    </td>
+
+                    <td class="px-4 py-3">
+                        {{ enrollment.enrolled_at|date:"M d, Y" }}
+                    </td>
+
+                    <td class="px-4 py-3">
+                        {{ enrollment.get_status_display }}
+                    </td>
+
+                    <td class="px-4 py-3">
+                        <div class="flex flex-wrap gap-2">
+                            <a href="{% url 'courses:enrollment_update' enrollment.pk %}"
+                               class="rounded bg-indigo-600 px-3 py-1.5 text-white hover:bg-indigo-700">
+                                Edit
+                            </a>
+
+                            <a href="{% url 'courses:enrollment_delete' enrollment.pk %}"
+                               class="rounded bg-red-600 px-3 py-1.5 text-white hover:bg-red-700">
+                                Delete
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                        No enrollments found.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

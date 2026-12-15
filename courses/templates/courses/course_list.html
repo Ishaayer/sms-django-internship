@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Course List{% endblock %}
+
+{% block content %}
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+        <h2 class="text-2xl font-bold">Courses</h2>
+        <p class="mt-1 text-gray-500">
+            Total Courses: {{ total_courses }}
+        </p>
+    </div>
+
+    <a href="{% url 'courses:create' %}"
+       class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+        + Add Course
+    </a>
+</div>
+
+<!-- Search, Filter and Sort Form -->
+<form method="GET" class="mb-6 rounded-xl bg-white p-4 shadow">
+
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
+        {{ form.q }}
+        {{ form.department }}
+        {{ form.sort }}
+    </div>
+
+    <div class="mt-4 flex gap-3">
+        <button type="submit"
+                class="rounded-lg bg-indigo-600 px-5 py-3 text-white hover:bg-indigo-700">
+            Apply Filters
+        </button>
+
+        <a href="{% url 'courses:list' %}"
+           class="rounded-lg bg-gray-200 px-5 py-3 text-center hover:bg-gray-300">
+            Reset
+        </a>
+    </div>
+
+</form>
+
+<!-- Course Cards -->
+{% if page_obj %}
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        {% for course in page_obj %}
+            <div class="rounded-xl bg-white p-5 shadow hover:shadow-md">
+
+                <h3 class="mb-2 text-lg font-bold text-indigo-700">
+                    {{ course.title }}
+                </h3>
+
+                <p class="mb-2 text-sm text-gray-500">
+                    Course Code: {{ course.code }}
+                </p>
+
+                <p class="mb-2 text-gray-700">
+                    Department: {{ course.department.name }}
+                </p>
+
+                <p class="text-gray-700">
+                    Credit Hours: {{ course.credit_hours }}
+                </p>
+
+                <p class="text-gray-700">
+                    Enrollments: {{ course.enrollment_count }}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-2 border-t pt-4">
+                    <a href="{% url 'courses:detail' course.pk %}"
+                       class="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700">
+                        View
+                    </a>
+
+                    <a href="{% url 'courses:update' course.pk %}"
+                       class="rounded-lg bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-700">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'courses:delete' course.pk %}"
+                       class="rounded-lg bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700">
+                        Delete
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p class="rounded-lg bg-white p-5 shadow">
+                No courses match your filters.
+
+                <a href="{% url 'courses:list' %}"
+                   class="text-indigo-600 hover:underline">
+                    Clear filters
+                </a>
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <p class="rounded-lg bg-white p-5 shadow">
+        No courses found.
+    </p>
+
+{% endif %}
+
+<!-- Pagination -->
+{% include "includes/pagination.html" %}
+
+{% endblock %}

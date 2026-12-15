@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ department.name }}{% endblock %}
+
+{% block content %}
+
+<div class="rounded-xl bg-white p-6 shadow">
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-2xl font-bold">{{ department.name }}</h1>
+
+        <div class="flex gap-2">
+            <a href="{% url 'departments:update' department.pk %}"
+               class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+                Edit
+            </a>
+
+            <a href="{% url 'departments:delete' department.pk %}"
+               class="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+                Delete
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-4 space-y-2 text-gray-700">
+        <p><strong>Code:</strong> {{ department.code }}</p>
+        <p><strong>Description:</strong> {{ department.description|default:"No description available." }}</p>
+    </div>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+
+        <div>
+            <h2 class="mb-3 text-lg font-semibold">Students</h2>
+
+            {% for student in students %}
+                <div class="border-b py-2">
+                    <p class="font-medium">{{ student.full_name }}</p>
+                    <p class="text-sm text-gray-500">{{ student.roll_number }}</p>
+                </div>
+            {% empty %}
+                <p class="text-gray-500">No students in this department.</p>
+            {% endfor %}
+        </div>
+
+        <div>
+            <h2 class="mb-3 text-lg font-semibold">Courses</h2>
+
+            {% for course in courses %}
+                <div class="border-b py-2">
+                    <p class="font-medium">{{ course.title }}</p>
+                    <p class="text-sm text-gray-500">{{ course.code }}</p>
+                </div>
+            {% empty %}
+                <p class="text-gray-500">No courses in this department.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <a href="{% url 'departments:list' %}"
+       class="mt-6 inline-block text-indigo-600 hover:underline">
+        Back to Departments
+    </a>
+
+</div>
+
+{% endblock %}

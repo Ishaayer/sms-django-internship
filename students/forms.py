@@ -27,6 +27,14 @@ class StudentSearchForm(forms.Form):
         ("inactive", "Inactive"),
     ]
 
+    SORT_CHOICES = [
+        ("name", "Name (A-Z)"),
+        ("-name", "Name (Z-A)"),
+        ("newest", "Newest first"),
+        ("oldest", "Oldest first"),
+        ("roll", "Roll number"),
+    ]
+
     q = forms.CharField(
         required=False,
         max_length=100,
@@ -48,6 +56,12 @@ class StudentSearchForm(forms.Form):
 
     status = forms.ChoiceField(
         choices=STATUS_CHOICES,
+        required=False,
+        widget=forms.Select(attrs={"class": INPUT}),
+    )
+
+    sort = forms.ChoiceField(
+        choices=SORT_CHOICES,
         required=False,
         widget=forms.Select(attrs={"class": INPUT}),
     )
@@ -119,9 +133,12 @@ class StudentForm(forms.ModelForm):
     def clean_phone(self):
         phone = self.cleaned_data["phone"].strip()
 
-        if phone and not phone.lstrip("+").isdigit():
-            raise forms.ValidationError(
-                "Use digits only, with an optional leading +."
-            )
+        if phone:
+            digits = phone[1:] if phone.startswith("+") else phone
+
+            if not digits.isdigit():
+                raise forms.ValidationError(
+                    "Use digits only, with an optional leading +."
+                )
 
         return phone

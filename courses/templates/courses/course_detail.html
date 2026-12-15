@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+
+<div class="rounded-xl bg-white p-6 shadow">
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h1 class="text-2xl font-bold">{{ course.title }}</h1>
+
+        <div class="flex gap-2">
+            <a href="{% url 'courses:update' course.pk %}"
+               class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+                Edit
+            </a>
+
+            <a href="{% url 'courses:delete' course.pk %}"
+               class="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+                Delete
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-4 space-y-2 text-gray-700">
+        <p><strong>Course Code:</strong> {{ course.code }}</p>
+        <p><strong>Department:</strong> {{ course.department.name }}</p>
+        <p><strong>Credit Hours:</strong> {{ course.credit_hours }}</p>
+        <p><strong>Description:</strong> {{ course.description|default:"No description available." }}</p>
+    </div>
+
+    <div class="mt-8">
+        <h2 class="mb-3 text-lg font-semibold">Enrolled Students</h2>
+
+        {% for enrollment in enrollments %}
+            <div class="flex flex-wrap justify-between gap-2 border-b py-3">
+                <div>
+                    <p class="font-medium">{{ enrollment.student.full_name }}</p>
+                    <p class="text-sm text-gray-500">
+                        {{ enrollment.student.roll_number }}
+                    </p>
+                </div>
+
+                <span class="text-sm font-medium text-indigo-600">
+                    {{ enrollment.get_status_display }}
+                </span>
+            </div>
+        {% empty %}
+            <p class="text-gray-500">No students enrolled in this course.</p>
+        {% endfor %}
+    </div>
+
+    <a href="{% url 'courses:list' %}"
+       class="mt-6 inline-block text-indigo-600 hover:underline">
+        Back to Courses
+    </a>
+
+</div>
+
+{% endblock %}
