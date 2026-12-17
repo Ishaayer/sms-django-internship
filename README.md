@@ -408,20 +408,94 @@ The following checks and functionality were tested during Week 2:
 
 ## 10. Week 3 – Class-Based Views
 
-### Student Class-Based Views
+### 10.1 Student Class-Based Views
 
-Converted the five student views to Django generic class-based views:
+Converted all five student views from function-based views (FBVs) to Django generic class-based views (CBVs), as required by the assignment.
 
-- `StudentListView` – Student listing, search, filtering, sorting, and pagination.
-- `StudentDetailView` – Student details and related enrollments.
-- `StudentCreateView` – Student creation.
-- `StudentUpdateView` – Student information updating.
-- `StudentDeleteView` – Student deletion with confirmation.
+Implemented the following views:
 
-### Pagination Behaviour
+- `StudentListView` (`ListView`) – Displays students with search, filtering, sorting, and pagination.
+- `StudentDetailView` (`DetailView`) – Displays student details and related enrollments.
+- `StudentCreateView` (`CreateView`) – Handles student creation using `StudentForm` and `SuccessMessageMixin`.
+- `StudentUpdateView` (`UpdateView`) – Handles student updates using `StudentForm`, displays a success message, and redirects to the student's detail page.
+- `StudentDeleteView` (`DeleteView`) – Handles student deletion with a confirmation page and success message.
 
-The original function-based student list used Django's `get_page()` method, which handles invalid page numbers gracefully.
+Updated `students/urls.py` to use the class-based views through `.as_view()`.
 
-The class-based `ListView` uses Django's built-in pagination. Invalid page numbers, such as `?page=999` or `?page=abc`, return HTTP 404.
+### 10.2 Search, Filtering, and Sorting
 
-This difference is expected Django behaviour.
+Preserved the student list functionality during the conversion to class-based views.
+
+Implemented:
+
+- Search by student name, email, and roll number.
+- Filtering by department.
+- Filtering by active and inactive student status.
+- Sorting by name (A–Z and Z–A), newest, oldest, and roll number.
+- Case-insensitive alphabetical sorting by student name.
+
+Verified the sorting functionality through the browser.
+
+### 10.3 Pagination
+
+Configured `StudentListView` with `paginate_by = 10`.
+
+Verified pagination using the existing 23 student records.
+
+| Page | Students displayed | Result range |
+|---|---:|---|
+| Page 1 | 10 | 1–10 |
+| Page 2 | 10 | 11–20 |
+| Page 3 | 3 | 21–23 |
+
+Verified page navigation using page numbers, Next, and Previous links.
+
+**Invalid Page Number Handling**
+
+The original function-based student list from Task 3 used Django's `get_page()` method, which handles invalid page numbers gracefully.
+
+The class-based `ListView` uses Django's built-in pagination, which returns HTTP 404 for invalid page requests.
+
+The following cases were tested:
+
+- `?page=999` – HTTP 404 because the requested page contains no results.
+- `?page=abc` – HTTP 404 because the page value cannot be converted to an integer.
+
+This is the expected behaviour of Django's built-in `ListView` pagination.
+
+### 10.4 Browser Verification
+
+Verified the following functionality through the student management frontend:
+
+- Student listing and total student count.
+- Student detail page.
+- Student creation.
+- Student information updating.
+- Student deletion with confirmation.
+- Search and filtering.
+- Sorting options.
+- Pagination with 10 students per page.
+- Navigation between all three pages.
+- Invalid pagination handling.
+
+### 10.5 Django System Check
+
+Executed the following command:
+
+```bash
+python manage.py check
+```
+
+Result: System check identified no issues.
+
+### 10.6 Automated Test Status
+
+Executed:
+
+```bash
+python manage.py test students
+```
+
+Result: `Found 0 test(s)` because no automated tests were defined in `students/tests.py`.
+
+Browser verification was performed separately to check the functionality of the converted class-based views.
