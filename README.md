@@ -405,8 +405,23 @@ The following checks and functionality were tested during Week 2:
 - Profile image upload.
 - Responsive layouts at 375px, 768px, and 1280px.
 
-## 10. Developer
 
-Developed as part of the Django Internship Program.
+## 10. Week 3 – Class-Based Views
 
-**GitHub:** https://github.com/Ishaayer/sms-django-internship
+### Student Class-Based Views
+
+Converted the five student views to Django generic class-based views:
+
+- `StudentListView` – Student listing, search, filtering, sorting, and pagination.
+- `StudentDetailView` – Student details and related enrollments.
+- `StudentCreateView` – Student creation.
+- `StudentUpdateView` – Student information updating.
+- `StudentDeleteView` – Student deletion with confirmation.
+
+### Pagination Behaviour
+
+The original function-based student list used Django's `get_page()` method, which handles invalid page numbers gracefully.
+
+The class-based `ListView` uses Django's built-in pagination. Invalid page numbers, such as `?page=999` or `?page=abc`, return HTTP 404.
+
+This difference is expected Django behaviour.

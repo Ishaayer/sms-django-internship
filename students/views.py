@@ -7,7 +7,9 @@ from django.views.generic import (
     DeleteView,
 )
 from django.db.models import Q
+from django.db.models.functions import Lower
 from django.contrib import messages
+from django.contrib.messages.views import SuccessMessageMixin
 from django.urls import reverse, reverse_lazy
 
 from .models import Student
@@ -61,6 +63,14 @@ class StudentListView(ListView):
 
             self.sort = data["sort"] or "name"
 
+        if self.sort in ("name", "-name"):
+            return students.order_by(
+                Lower("full_name")
+                if self.sort == "name"
+                else Lower("full_name").desc(),
+                "id",
+            )
+
         return students.order_by(SORT_OPTIONS[self.sort], "id")
 
     def get_context_data(self, **kwargs):
@@ -70,11 +80,12 @@ class StudentListView(ListView):
         page_obj = context["page_obj"]
 
         context["form"] = self.form
+
         context["page_range"] = list(
             paginator.get_elided_page_range(
                 page_obj.number,
                 on_each_side=2,
-                on_ends=1
+                on_ends=1,
             )
         )
 
@@ -112,28 +123,17 @@ class StudentDetailView(DetailView):
         return context
 
 
-class StudentCreateView(CreateView):
+class StudentCreateView(SuccessMessageMixin, CreateView):
     model = Student
     form_class = StudentForm
     template_name = "students/student_form.html"
+    success_url = reverse_lazy("students:list")
+    success_message = "Student %(full_name)s was created successfully."
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context["title"] = "Add Student"
         return context
-
-    def form_valid(self, form):
-        response = super().form_valid(form)
-
-        messages.success(
-            self.request,
-            f"Student {self.object.full_name} was created successfully."
-        )
-
-        return response
-
-    def get_success_url(self):
-        return reverse("students:detail", kwargs={"pk": self.object.pk})
 
 
 class StudentUpdateView(UpdateView):
@@ -152,7 +152,7 @@ class StudentUpdateView(UpdateView):
 
         messages.success(
             self.request,
-            f"Student {self.object.full_name} was updated successfully."
+            f"Student {self.object.full_name} was updated successfully.",
         )
 
         return response
@@ -172,7 +172,7 @@ class StudentDeleteView(DeleteView):
 
         messages.success(
             self.request,
-            f"Student {student_name} and their enrollments were deleted successfully."
+            f"Student {student_name} and their enrollments were deleted successfully.",
         )
 
         return super().form_valid(form)
