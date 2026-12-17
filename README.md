@@ -499,3 +499,24 @@ python manage.py test students
 Result: `Found 0 test(s)` because no automated tests were defined in `students/tests.py`.
 
 Browser verification was performed separately to check the functionality of the converted class-based views.
+
+### 11. Week 3 – Final UI Improvements
+
+Implemented a responsive Student Management System dashboard using Django template inheritance and Tailwind CSS.
+
+Dashboard features include:
+- Five statistic cards showing student, department, course, and enrollment counts.
+- Recent student registrations and recent enrollments.
+- Responsive navbar and sidebar navigation.
+- Search, filtering, and pagination across data pages.
+- Consistent styling, status badges, and empty states.
+
+#### Week 3 Dashboard Screenshots
+
+**Desktop View**
+
+![Week 3 Dashboard Desktop](docs/screenshots/week_3_dashboard_desktop_view.png)
+
+**Mobile View**
+
+![Week 3 Dashboard Mobile](docs/screenshots/week_3_dashboard_mobile_view.png)

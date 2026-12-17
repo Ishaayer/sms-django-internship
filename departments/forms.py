@@ -2,6 +2,23 @@
 from django import forms
 from .models import Department
 
+class DepartmentSearchForm(forms.Form):
+    q = forms.CharField(
+        required=False,
+        max_length=100,
+        label="Search",
+        widget=forms.TextInput(attrs={
+            "class": (
+                "w-full rounded-lg border border-gray-300 "
+                "px-3 py-2"
+            ),
+            "placeholder": "Search by department name or code",
+        }),
+    )
+
+    def clean_q(self):
+        return self.cleaned_data["q"].strip()
+
 class DepartmentForm(forms.ModelForm):
 
     class Meta:
@@ -20,6 +37,7 @@ class DepartmentForm(forms.ModelForm):
                 "rows": 4
             }),
         }
+
     def clean_name(self):
         name = self.cleaned_data["name"].strip()
 

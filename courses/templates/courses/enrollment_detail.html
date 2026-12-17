@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enrollment Details{% endblock %}
+
+{% block content %}
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h2 class="text-2xl font-bold text-gray-800">
+        Enrollment Details
+    </h2>
+
+    <a href="{% url 'courses:enrollment_list' %}"
+       class="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100">
+        Back to Enrollments
+    </a>
+</div>
+
+<div class="max-w-2xl rounded-xl bg-white p-6 shadow">
+
+    <div class="space-y-5">
+
+        <div>
+            <p class="text-sm text-gray-500">Student</p>
+            <p class="font-semibold text-gray-800">
+                {{ enrollment.student.full_name }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm text-gray-500">Course</p>
+            <p class="font-semibold text-gray-800">
+                {{ enrollment.course.title }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm text-gray-500">Enrollment Date</p>
+            <p class="font-semibold text-gray-800">
+                {{ enrollment.enrolled_at|date:"M d, Y" }}
+            </p>
+        </div>
+
+        <div>
+            <p class="mb-2 text-sm text-gray-500">Status</p>
+
+            {% if enrollment.status == "enrolled" %}
+                <span class="rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700">
+                    Enrolled
+                </span>
+            {% elif enrollment.status == "completed" %}
+                <span class="rounded-full bg-blue-100 px-3 py-1 text-sm font-medium text-blue-700">
+                    Completed
+                </span>
+            {% else %}
+                <span class="rounded-full bg-red-100 px-3 py-1 text-sm font-medium text-red-700">
+                    Dropped
+                </span>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="mt-6 flex flex-wrap gap-3 border-t pt-5">
+
+        <a href="{% url 'courses:enrollment_update' enrollment.pk %}"
+           class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+            Edit Enrollment
+        </a>
+
+        <a href="{% url 'courses:enrollment_delete' enrollment.pk %}"
+           class="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700">
+            Delete Enrollment
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

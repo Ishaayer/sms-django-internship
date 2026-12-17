@@ -1,17 +1,15 @@
 
 from django.contrib import admin
 from django.urls import include, path
-from django.views.generic import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
+
+from .views import dashboard
 
 urlpatterns = [
     path("admin/", admin.site.urls),
 
-    path("", RedirectView.as_view(
-        pattern_name="students:list",
-        permanent=False
-    )),
+    path("", dashboard, name="dashboard"),
 
     path("departments/", include("departments.urls")),
     path("students/", include("students.urls")),

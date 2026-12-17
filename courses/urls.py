@@ -14,7 +14,9 @@ urlpatterns = [
 
     # Enrollment URLs
     path("enrollments/", views.enrollment_list, name="enrollment_list"),
+    path("enrollments/<int:pk>/", views.enrollment_detail, name="enrollment_detail"),
     path("enrollments/create/", views.enrollment_create, name="enrollment_create"),
     path("enrollments/<int:pk>/edit/", views.enrollment_update, name="enrollment_update"),
     path("enrollments/<int:pk>/delete/", views.enrollment_delete, name="enrollment_delete"),
+
 ]

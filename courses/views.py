@@ -5,7 +5,12 @@ from django.db.models import Count, Q
 from django.core.paginator import Paginator
 
 from .models import Course, Enrollment
-from .forms import CourseForm, CourseSearchForm, EnrollmentForm
+from .forms import (
+    CourseForm,
+    CourseSearchForm,
+    EnrollmentForm,
+    EnrollmentSearchForm,
+)
 
 
 ITEMS_PER_PAGE = 10
@@ -50,7 +55,6 @@ def course_list(request):
     paginator = Paginator(courses, ITEMS_PER_PAGE)
 
     page_number = request.GET.get("page")
-
     page_obj = paginator.get_page(page_number)
 
     page_range = list(
@@ -153,12 +157,60 @@ def course_delete(request, pk):
 
 
 def enrollment_list(request):
+    form = EnrollmentSearchForm(request.GET or None)
+
     enrollments = Enrollment.objects.select_related(
         "student", "course"
     ).order_by("-enrolled_at")
 
+    if form.is_valid():
+        query = form.cleaned_data["q"]
+        status = form.cleaned_data["status"]
+
+        if query:
+            enrollments = enrollments.filter(
+                Q(student__full_name__icontains=query) |
+                Q(course__title__icontains=query) |
+                Q(course__code__icontains=query)
+            )
+
+        if status:
+            enrollments = enrollments.filter(status=status)
+
+    paginator = Paginator(enrollments, ITEMS_PER_PAGE)
+
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    page_range = list(
+        paginator.get_elided_page_range(
+            page_obj.number,
+            on_each_side=2,
+            on_ends=1
+        )
+    )
+
+    params = request.GET.copy()
+    params.pop("page", None)
+
+    querystring = params.urlencode()
+
     return render(request, "courses/enrollment_list.html", {
-        "enrollments": enrollments,
+        "form": form,
+        "page_obj": page_obj,
+        "page_range": page_range,
+        "total_enrollments": paginator.count,
+        "querystring": f"{querystring}&" if querystring else "",
+    })
+
+
+def enrollment_detail(request, pk):
+    enrollment = get_object_or_404(
+        Enrollment.objects.select_related("student", "course"),
+        pk=pk
+    )
+
+    return render(request, "courses/enrollment_detail.html", {
+        "enrollment": enrollment,
     })
 
 

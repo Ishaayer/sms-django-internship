@@ -7,7 +7,7 @@
 
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <div>
-        <h1 class="text-2xl font-bold">Enrollments</h1>
+        <h1 class="text-2xl font-bold text-gray-800">Enrollments</h1>
         <p class="mt-1 text-gray-500">Manage student course enrollments</p>
     </div>
 
@@ -17,6 +17,48 @@
     </a>
 </div>
 
+<!-- Search and Filter Form -->
+<form method="GET" class="mb-6 rounded-xl bg-white p-4 shadow">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+
+        <input
+            type="text"
+            name="q"
+            value="{{ form.q.value|default:'' }}"
+            placeholder="Search by student name or course"
+            class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        >
+
+        <select
+            name="status"
+            class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+
+            {% for value, label in form.fields.status.choices %}
+                <option value="{{ value }}"
+                    {% if form.status.value == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <div class="flex gap-2">
+            <button
+                type="submit"
+                class="rounded-lg bg-indigo-600 px-5 py-2 text-white hover:bg-indigo-700">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'courses:enrollment_list' %}"
+               class="rounded-lg border border-gray-300 px-5 py-2 text-gray-700 hover:bg-gray-100">
+                Reset
+            </a>
+        </div>
+
+    </div>
+</form>
+
+<!-- Enrollment Table -->
 <div class="overflow-x-auto rounded-xl bg-white shadow">
 
     <table class="w-full text-left text-sm">
@@ -31,8 +73,9 @@
         </thead>
 
         <tbody>
-            {% for enrollment in enrollments %}
-                <tr class="border-t">
+            {% for enrollment in page_obj %}
+                <tr class="border-t hover:bg-gray-50">
+
                     <td class="px-4 py-3">
                         {{ enrollment.student.full_name }}
                     </td>
@@ -46,11 +89,29 @@
                     </td>
 
                     <td class="px-4 py-3">
-                        {{ enrollment.get_status_display }}
+                        {% if enrollment.status == "enrolled" %}
+                            <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+                                Enrolled
+                            </span>
+                        {% elif enrollment.status == "completed" %}
+                            <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+                                Completed
+                            </span>
+                        {% else %}
+                            <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
+                                Dropped
+                            </span>
+                        {% endif %}
                     </td>
 
                     <td class="px-4 py-3">
                         <div class="flex flex-wrap gap-2">
+
+                            <a href="{% url 'courses:enrollment_detail' enrollment.pk %}"
+                               class="rounded bg-blue-600 px-3 py-1.5 text-white hover:bg-blue-700">
+                                View
+                            </a>
+
                             <a href="{% url 'courses:enrollment_update' enrollment.pk %}"
                                class="rounded bg-indigo-600 px-3 py-1.5 text-white hover:bg-indigo-700">
                                 Edit
@@ -60,13 +121,39 @@
                                class="rounded bg-red-600 px-3 py-1.5 text-white hover:bg-red-700">
                                 Delete
                             </a>
+
                         </div>
                     </td>
                 </tr>
+
             {% empty %}
                 <tr>
-                    <td colspan="5" class="px-4 py-6 text-center text-gray-500">
-                        No enrollments found.
+                    <td colspan="5" class="px-4 py-10 text-center">
+
+                        <h3 class="mb-2 text-lg font-semibold text-gray-800">
+                            No enrollments found
+                        </h3>
+
+                        <p class="mb-4 text-gray-500">
+                            {% if request.GET.q or request.GET.status %}
+                                No enrollments match your search or filters.
+                            {% else %}
+                                You haven't created any enrollments yet.
+                            {% endif %}
+                        </p>
+
+                        {% if request.GET.q or request.GET.status %}
+                            <a href="{% url 'courses:enrollment_list' %}"
+                               class="mr-2 rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100">
+                                Clear Filters
+                            </a>
+                        {% endif %}
+
+                        <a href="{% url 'courses:enrollment_create' %}"
+                           class="inline-block rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+                            + Add Enrollment
+                        </a>
+
                     </td>
                 </tr>
             {% endfor %}
@@ -74,5 +161,7 @@
     </table>
 
 </div>
+
+{% include "includes/pagination.html" %}
 
 {% endblock %}

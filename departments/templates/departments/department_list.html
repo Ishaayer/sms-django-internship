@@ -6,13 +6,44 @@
 {% block content %}
 
 <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-    <h2 class="text-2xl font-bold">Departments</h2>
+    <div>
+        <h2 class="text-2xl font-bold text-gray-800">Departments</h2>
+        <p class="mt-1 text-sm text-gray-500">
+            Manage your departments.
+        </p>
+    </div>
 
     <a href="{% url 'departments:create' %}"
        class="rounded-lg bg-indigo-600 px-4 py-3 text-white hover:bg-indigo-700">
         + Add Department
     </a>
 </div>
+
+<!-- Search Form -->
+<form method="GET" class="mb-6 rounded-xl bg-white p-4 shadow">
+    <div class="flex flex-col gap-3 sm:flex-row">
+        <input
+            type="text"
+            name="q"
+            value="{{ form.q.value|default:'' }}"
+            placeholder="Search by department name or code"
+            class="w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        >
+
+        <div class="flex gap-2">
+            <button
+                type="submit"
+                class="rounded-lg bg-indigo-600 px-5 py-2 text-white hover:bg-indigo-700">
+                Apply Filters
+            </button>
+
+            <a href="{% url 'departments:list' %}"
+               class="rounded-lg border border-gray-300 px-5 py-2 text-center text-gray-700 hover:bg-gray-100">
+                Reset
+            </a>
+        </div>
+    </div>
+</form>
 
 {% if departments %}
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -39,17 +70,17 @@
 
                 <div class="mt-4 flex flex-wrap gap-2">
                     <a href="{% url 'departments:detail' department.pk %}"
-                       class="rounded bg-blue-600 px-3 py-2 text-sm text-white">
+                       class="rounded bg-blue-600 px-3 py-2 text-sm text-white hover:bg-blue-700">
                         View
                     </a>
 
                     <a href="{% url 'departments:update' department.pk %}"
-                       class="rounded bg-indigo-600 px-3 py-2 text-sm text-white">
+                       class="rounded bg-indigo-600 px-3 py-2 text-sm text-white hover:bg-indigo-700">
                         Edit
                     </a>
 
                     <a href="{% url 'departments:delete' department.pk %}"
-                       class="rounded bg-red-600 px-3 py-2 text-sm text-white">
+                       class="rounded bg-red-600 px-3 py-2 text-sm text-white hover:bg-red-700">
                         Delete
                     </a>
                 </div>
@@ -58,10 +89,34 @@
         {% endfor %}
 
     </div>
+
 {% else %}
-    <p class="rounded-lg bg-white p-5 shadow">
-        No departments found.
-    </p>
+    <div class="rounded-xl bg-white p-10 text-center shadow">
+        <h3 class="mb-2 text-lg font-semibold text-gray-800">
+            No departments found
+        </h3>
+
+        <p class="mb-5 text-gray-500">
+            {% if request.GET.q %}
+                No departments match "{{ request.GET.q }}".
+                Try another search.
+            {% else %}
+                You haven't created any departments yet.
+            {% endif %}
+        </p>
+
+        {% if request.GET.q %}
+            <a href="{% url 'departments:list' %}"
+               class="mr-2 rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100">
+                Clear Search
+            </a>
+        {% endif %}
+
+        <a href="{% url 'departments:create' %}"
+           class="inline-block rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+            + Add Department
+        </a>
+    </div>
 {% endif %}
 
 {% endblock %}

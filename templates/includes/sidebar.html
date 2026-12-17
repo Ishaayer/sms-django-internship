@@ -1,5 +1,6 @@
+
 <aside id="sidebar"
-       class="hidden md:block w-56 bg-white border-r border-gray-200 p-5">
+       class="hidden md:block w-56 shrink-0 bg-white border-r border-gray-200 p-5">
 
     <h3 class="text-lg font-bold text-gray-700 mb-5">
         Navigation
@@ -8,23 +9,37 @@
     <ul class="space-y-3">
 
         <li>
+            <a href="{% url 'dashboard' %}"
+               class="block p-3 rounded-lg {% if request.resolver_match.url_name == 'dashboard' %}bg-indigo-100 text-indigo-700 font-bold{% else %}text-gray-700 hover:bg-indigo-100 hover:text-indigo-700{% endif %}">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
             <a href="{% url 'students:list' %}"
-               class="block p-3 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+               class="block p-3 rounded-lg {% if request.resolver_match.namespace == 'students' %}bg-indigo-100 text-indigo-700 font-bold{% else %}text-gray-700 hover:bg-indigo-100 hover:text-indigo-700{% endif %}">
                 Students
             </a>
         </li>
 
         <li>
             <a href="{% url 'departments:list' %}"
-               class="block p-3 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+               class="block p-3 rounded-lg {% if request.resolver_match.namespace == 'departments' %}bg-indigo-100 text-indigo-700 font-bold{% else %}text-gray-700 hover:bg-indigo-100 hover:text-indigo-700{% endif %}">
                 Departments
             </a>
         </li>
 
         <li>
             <a href="{% url 'courses:list' %}"
-               class="block p-3 rounded-lg text-gray-700 hover:bg-indigo-100 hover:text-indigo-700">
+               class="block p-3 rounded-lg {% if request.resolver_match.namespace == 'courses' and request.resolver_match.url_name == 'list' %}bg-indigo-100 text-indigo-700 font-bold{% else %}text-gray-700 hover:bg-indigo-100 hover:text-indigo-700{% endif %}">
                 Courses
+            </a>
+        </li>
+
+        <li>
+            <a href="{% url 'courses:enrollment_list' %}"
+               class="block p-3 rounded-lg {% if request.resolver_match.url_name == 'enrollment_list' or request.resolver_match.url_name == 'enrollment_create' or request.resolver_match.url_name == 'enrollment_update' or request.resolver_match.url_name == 'enrollment_delete' %}bg-indigo-100 text-indigo-700 font-bold{% else %}text-gray-700 hover:bg-indigo-100 hover:text-indigo-700{% endif %}">
+                Enrollments
             </a>
         </li>
 

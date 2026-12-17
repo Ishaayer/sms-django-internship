@@ -1,23 +1,33 @@
 
 from django.contrib import messages
-from django.db.models import Count
+from django.db.models import Count, Q
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import render, redirect, get_object_or_404
 
 from .models import Department
-from .forms import DepartmentForm
-
+from .forms import DepartmentForm, DepartmentSearchForm
 
 def department_list(request):
+    form = DepartmentSearchForm(request.GET or None)
+
     departments = Department.objects.annotate(
         student_count=Count("students", distinct=True),
         course_count=Count("courses", distinct=True)
     )
 
-    return render(request, "departments/department_list.html", {
-        "departments": departments
-    })
+    if form.is_valid():
+        query = form.cleaned_data["q"]
 
+        if query:
+            departments = departments.filter(
+                Q(name__icontains=query) |
+                Q(code__icontains=query)
+            )
+
+    return render(request, "departments/department_list.html", {
+        "departments": departments,
+        "form": form,
+    })
 
 def department_create(request):
     if request.method == "POST":
@@ -34,8 +44,6 @@ def department_create(request):
         "form": form
     })
 
-
-
 def department_detail(request, pk):
     department = get_object_or_404(Department, pk=pk)
 
@@ -47,8 +55,6 @@ def department_detail(request, pk):
         "students": students,
         "courses": courses,
     })
-
-
 
 def department_update(request, pk):
     department = get_object_or_404(Department, pk=pk)
@@ -67,8 +73,6 @@ def department_update(request, pk):
         "form": form,
         "department": department
     })
-
-
 
 def department_delete(request, pk):
     department = get_object_or_404(Department, pk=pk)

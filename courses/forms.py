@@ -99,6 +99,28 @@ class CourseForm(forms.ModelForm):
         return credit_hours
 
 
+class EnrollmentSearchForm(forms.Form):
+
+    q = forms.CharField(
+        required=False,
+        max_length=100,
+        label="Search",
+        widget=forms.TextInput(attrs={
+            "class": INPUT,
+            "placeholder": "Search by student name or course",
+        }),
+    )
+
+    status = forms.ChoiceField(
+        required=False,
+        choices=[("", "All statuses")] + list(Enrollment.Status.choices),
+        widget=forms.Select(attrs={"class": INPUT}),
+    )
+
+    def clean_q(self):
+        return self.cleaned_data["q"].strip()
+
+
 class EnrollmentForm(forms.ModelForm):
 
     class Meta:
