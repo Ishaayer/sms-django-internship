@@ -102,7 +102,7 @@ SECRET_KEY=your-own-secret-key
 DEBUG=True
 ```
 
-Do not commit your actual `.env` file or secret key to GitHub.
+
 
 ### 4.6 Apply Database Migrations
 
@@ -164,9 +164,9 @@ sms-django-internship/
 │   ├── base.html
 │   ├── home.html
 │   ├── includes/
-│   ├── students/
-│   ├── departments/
-│   └── courses/
+│   
+│   
+│   
 │
 ├── static/
 │   ├── css/
