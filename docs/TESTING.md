@@ -1,8 +1,9 @@
-
 # Final Testing Report
 
-**Project:** Student Management System
+**Project:** Student Management System  
 **Framework:** Django
+
+## 1. Manual Testing
 
 | # | Check | What I did | Pass/Fail | Notes |
 |---|---|---|---|---|
@@ -15,23 +16,30 @@
 | 7 | Pagination handles invalid pages | Tested `?page=abc`, `?page=0` and `?page=999` on the course FBV and student CBV. | PASS | Course FBV loads the list for all three invalid values. Student CBV returns 404 for all three. No 500 errors. |
 | 8 | Search and filters work together | Combined search text, department, active status and sorting; tested pagination. | PASS | Results are correct and filter parameters are preserved. |
 | 9 | Delete requires confirmation | Tested deletion through the address bar (GET) and delete button (POST). | PASS | GET displays confirmation only. POST performs deletion. |
-| 10 | No major console errors | Checked browser DevTools Console and runserver terminal while visiting application pages. | PASS | No application JavaScript errors or server tracebacks. Chrome DevTools generated an unrelated .well-known URL 404. |
+| 10 | No major console errors | Checked browser DevTools Console and runserver terminal while visiting application pages. | PASS | No application JavaScript errors or server tracebacks. Chrome DevTools generated an unrelated `.well-known` URL 404. |
 
-## Final Management Commands
+## 2. Final Management Commands
 
-Run these commands before submission:
+The following Django management commands were executed:
 
-```bash
-python manage.py check
+| Command | Result | Details |
+|---|---|---|
+| `python manage.py check` | PASS | System check identified no issues (0 silenced). |
+| `python manage.py makemigrations --check --dry-run` | PASS | No changes detected. |
+| `python manage.py test` | NO AUTOMATED TESTS | Django found 0 automated tests. System check identified no issues. |
 
-python manage.py makemigrations --check --dry-run
+**Note:** The project currently has no automated test cases. Manual testing is documented in the table above. The `python manage.py test` command executed successfully, but no automated tests were available to run.
 
-python manage.py test
-```
+## 3. Additional Notes
 
-## Notes
-
-- All completed tests above reflect the application's manual testing.
+- All completed manual tests above reflect the application's manual testing.
 - Tailwind CSS displays a CDN production-use warning; it does not affect local functionality.
-- Chrome DevTools may request a .well-known URL that returns 404; this does not affect the application.
-- Uploaded media is served by the Django development server when DEBUG=True.
+- Chrome DevTools may request a `.well-known` URL that returns 404; this does not affect the application.
+- Uploaded media is served by the Django development server when `DEBUG=True`.
+- WhiteNoise is configured for static file handling.
+
+## 4. Final Testing Status
+
+The application passed the documented manual testing checks and Django system checks. Migration consistency was verified with no pending changes detected.
+
+Automated test coverage has not been implemented; Django reported 0 tests found.
