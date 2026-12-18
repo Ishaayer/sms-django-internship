@@ -6,62 +6,119 @@ The Student Management System is a Django-based web application developed during
 
 It manages students, departments, courses, and enrollments through Django Admin and custom frontend pages.
 
-The project includes database relationships, Django ORM queries, reusable templates, responsive layouts, search and filtering, form validation, profile image uploads, and static file configuration using WhiteNoise.
+The project demonstrates Django models and database relationships, ORM queries, reusable templates, responsive layouts, CRUD operations, search and filtering, form validation, profile image uploads, class-based views, pagination, and static file configuration using WhiteNoise.
 
-## 2. Tech Stack
+## 2. Features
 
-- Python
-- Django
-- SQLite
-- Django Jazzmin
-- HTML and Tailwind CSS
-- JavaScript
-- WhiteNoise
-- Pillow
-- Git and GitHub
+- Dashboard with statistics and recent student registrations and enrollments.
+- Student, department, course, and enrollment management.
+- Create, view, update, and delete operations.
+- Student search by name, email, and roll number.
+- Filtering by department and student status.
+- Sorting records using different options.
+- Pagination for data listing pages.
+- Form validation and user-friendly error messages.
+- Student profile image uploads.
+- Responsive frontend for mobile, tablet, and desktop.
+- Customized Django Admin interface using Jazzmin.
+- Django ORM practice and query optimization.
+- Static file handling using WhiteNoise.
 
-## 3. Setup Instructions
+## 3. Tech Stack
 
-### Clone the Repository
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| Django 6.1.3 | Backend web framework |
+| SQLite | Database |
+| Django Jazzmin 3.0.5 | Customized admin interface |
+| HTML | Page structure |
+| Tailwind CSS | Frontend styling |
+| JavaScript | Frontend interactions |
+| WhiteNoise 6.12.0 | Static file serving |
+| Pillow 13.0.0 | Image processing |
+| python-dotenv 1.2.4 | Environment variable management |
+| Git and GitHub | Version control and source code hosting |
+
+Dependency versions are recorded in `requirements.txt`.
+
+## 4. Setup Instructions
+
+### 4.1 Clone the Repository
 
 ```bash
 git clone https://github.com/Ishaayer/sms-django-internship.git
 cd sms-django-internship
 ```
 
-### Create a Virtual Environment
+### 4.2 Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Activate the Virtual Environment
+### 4.3 Activate the Virtual Environment
 
-Windows:
+**Windows:**
 
-```bash
+```cmd
 venv\Scripts\activate
 ```
 
-### Install Dependencies
+**Linux/macOS:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4.4 Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Apply Migrations
+### 4.5 Configure Environment Variables
+
+Create a local `.env` file from the provided example.
+
+**Windows:**
+
+```cmd
+copy .env.example .env
+```
+
+**Linux/macOS:**
+
+```bash
+cp .env.example .env
+```
+
+Open `.env` and replace the placeholder secret key with your own Django secret key.
+
+Example:
+
+```env
+SECRET_KEY=your-own-secret-key
+DEBUG=True
+```
+
+Do not commit your actual `.env` file or secret key to GitHub.
+
+### 4.6 Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### Create a Superuser
+### 4.7 Create a Superuser
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### Run the Development Server
+Follow the prompts to create an administrator account.
+
+### 4.8 Run the Development Server
 
 ```bash
 python manage.py runserver
@@ -72,10 +129,10 @@ Open the application:
 - Frontend: http://127.0.0.1:8000/
 - Django Admin: http://127.0.0.1:8000/admin/
 
-## 4. Project Structure
+## 5. Project Structure
 
 ```text
-sms_project/
+sms-django-internship/
 │
 ├── config/
 │   ├── settings.py
@@ -85,17 +142,20 @@ sms_project/
 │   └── wsgi.py
 │
 ├── students/
+│   ├── migrations/
 │   ├── models.py
 │   ├── views.py
 │   ├── forms.py
 │   └── urls.py
 │
 ├── departments/
+│   ├── migrations/
 │   ├── models.py
 │   ├── views.py
 │   └── urls.py
 │
 ├── courses/
+│   ├── migrations/
 │   ├── models.py
 │   ├── views.py
 │   └── urls.py
@@ -115,29 +175,45 @@ sms_project/
 │
 ├── docs/
 │   ├── screenshots/
-│   └── orm_shell_log.md
+│   ├── orm_shell_log.md
+│   └── TESTING.md
 │
 ├── orm_practice.py
 ├── manage.py
 ├── requirements.txt
+├── .env.example
 └── README.md
 ```
 
-## 5. Model Overview
+Local environment files, the virtual environment, the SQLite database, uploaded media, and collected static files are excluded from Git.
+
+## 6. Model Overview
 
 ### Department
+
 Stores department information. A department can have multiple students and courses.
 
 ### Student
+
 Stores student information and connects each student to a department.
 
 ### Course
+
 Stores course information and connects each course to a department.
 
 ### Enrollment
+
 Connects students and courses and stores enrollment details, including enrollment status.
 
-## 6. Week 1 Implementation
+### Model Relationships
+
+- One department can have multiple students.
+- One department can offer multiple courses.
+- One student can have multiple enrollments.
+- One course can have multiple enrollments.
+- Enrollment connects students and courses through their respective foreign-key relationships.
+
+## 7. Week 1 Implementation
 
 - Customized the Django Admin interface using Jazzmin.
 - Updated the admin theme, navbar, sidebar, and branding.
@@ -182,9 +258,9 @@ Connects students and courses and stores enrollment details, including enrollmen
 
 ![Department Deletion Error](docs/screenshots/Dept_delete_error_SS.png)
 
-## 7. Week 2 Implementation
+## 8. Week 2 Implementation
 
-### 7.1 Django ORM Practice
+### 8.1 Django ORM Practice
 
 Implemented 28 ORM practice functions covering basic, intermediate, and advanced queries.
 
@@ -210,11 +286,9 @@ The following query counts were measured using the ORM practice script:
 | A8 – select_related | 24 | 1 |
 | A9 – prefetch_related | 49 | 3 |
 
-Detailed query-count evidence is available in:
+Detailed query-count evidence is available in `docs/orm_shell_log.md`.
 
-`docs/orm_shell_log.md`
-
-### 7.2 Django Templates
+### 8.2 Django Templates
 
 - Configured project-level templates using `DIRS` and `APP_DIRS`.
 - Created a reusable `base.html` template.
@@ -223,7 +297,7 @@ Detailed query-count evidence is available in:
 - Integrated Tailwind CSS through its CDN.
 - Created reusable page layouts for students, departments, and courses.
 
-### 7.3 Frontend Pages
+### 8.3 Frontend Pages
 
 Implemented the following frontend pages:
 
@@ -234,7 +308,7 @@ Implemented the following frontend pages:
 
 The student list includes an empty state and clear-filters option.
 
-### 7.4 Forms and Validation
+### 8.4 Forms and Validation
 
 Implemented three types of forms:
 
@@ -251,7 +325,7 @@ Form functionality includes:
 - Profile image upload through `request.FILES`.
 - Multipart form encoding using `enctype="multipart/form-data"`.
 
-### 7.5 Static and Media Files
+### 8.5 Static and Media Files
 
 Configured the following settings:
 
@@ -263,7 +337,7 @@ Configured the following settings:
 
 Uploaded student profile images are stored under the media directory and served during development using Django's development media URL configuration.
 
-### 7.6 WhiteNoise Configuration
+### 8.6 WhiteNoise Configuration
 
 Installed WhiteNoise and configured its middleware immediately after Django's `SecurityMiddleware`.
 
@@ -271,11 +345,9 @@ Configured static file storage using:
 
 `whitenoise.storage.CompressedManifestStaticFilesStorage`
 
-The static files directory is collected into `staticfiles/` using Django's `collectstatic` command.
+Static files are collected into `staticfiles/` using Django's `collectstatic` command.
 
 #### WhiteNoise Verification
-
-Commands and results:
 
 **1. Django system check**
 
@@ -311,7 +383,7 @@ Result: HTTP 404 – Missing media file returned the expected response.
 
 `DEBUG=True` is retained for local development. WhiteNoise is configured to serve static files in production, while user-uploaded media requires separate media storage or web-server configuration in production.
 
-### 7.7 Responsive Layout Testing
+### 8.7 Responsive Layout Testing
 
 Tested the frontend at three viewport widths:
 
@@ -373,46 +445,60 @@ Tested the frontend at three viewport widths:
 
 ![1280px](docs/screenshots/1280_ss.png)
 
-## 8. Challenges and Solutions
+## 9. Week 3 Implementation
 
-### ORM Query Optimization
-Used `select_related()` and `prefetch_related()` to reduce unnecessary database queries when retrieving related records.
+### 9.1 CRUD Operations
 
-### Related Model Queries
-Practiced Django relationship lookups using foreign-key relationships and related field names.
+Implemented create, read, update, and delete operations for:
 
-### Form Validation
-Implemented validation for required fields, duplicate values, email addresses, phone numbers, and future dates.
+- Students
+- Departments
+- Courses
+- Enrollments
 
-### Reusable Templates
-Used template inheritance and includes to avoid repeating common frontend components.
+Added form validation, success messages, appropriate redirects, and delete confirmation pages.
 
-### Static and Media Files
-Configured Django static and media settings and verified static file delivery through WhiteNoise.
+### 9.2 Search, Filtering, and Sorting
 
-## 9. Verification
+Implemented search and filtering functionality for the student and course listing pages.
 
-The following checks and functionality were tested during Week 2:
+Student listing supports:
 
-- ORM practice functions and query counts.
-- Django system check.
-- Static file collection.
-- WhiteNoise static file delivery with `DEBUG=False`.
-- Student list, detail, search, and filtering.
-- Department and course pages.
-- Department form validation.
-- Student creation and updating.
-- Profile image upload.
-- Responsive layouts at 375px, 768px, and 1280px.
+- Search by student name, email, and roll number.
+- Filtering by department.
+- Filtering by active and inactive status.
+- Sorting by name (A–Z and Z–A), newest, oldest, and roll number.
+- Case-insensitive alphabetical sorting by student name.
 
+Course listing supports:
 
-## 10. Week 3 – Class-Based Views
+- Search by course information.
+- Filtering by department.
+- Sorting options, including course popularity.
 
-### 10.1 Student Class-Based Views
+Search and filter parameters are preserved when navigating the listing pages.
+
+### 9.3 Pagination
+
+Implemented pagination with 10 records per page.
+
+The student listing uses Django's generic `ListView` pagination.
+
+Verified student pagination using 23 student records:
+
+| Page | Students displayed | Result range |
+|---|---:|---|
+| Page 1 | 10 | 1–10 |
+| Page 2 | 10 | 11–20 |
+| Page 3 | 3 | 21–23 |
+
+Course listing pagination was also tested.
+
+### 9.4 Student Class-Based Views
 
 Converted all five student views from function-based views (FBVs) to Django generic class-based views (CBVs), as required by the assignment.
 
-Implemented the following views:
+Implemented:
 
 - `StudentListView` (`ListView`) – Displays students with search, filtering, sorting, and pagination.
 - `StudentDetailView` (`DetailView`) – Displays student details and related enrollments.
@@ -422,65 +508,51 @@ Implemented the following views:
 
 Updated `students/urls.py` to use the class-based views through `.as_view()`.
 
-### 10.2 Search, Filtering, and Sorting
+The other application views retain their function-based implementations.
 
-Preserved the student list functionality during the conversion to class-based views.
-
-Implemented:
-
-- Search by student name, email, and roll number.
-- Filtering by department.
-- Filtering by active and inactive student status.
-- Sorting by name (A–Z and Z–A), newest, oldest, and roll number.
-- Case-insensitive alphabetical sorting by student name.
-
-Verified the sorting functionality through the browser.
-
-### 10.3 Pagination
-
-Configured `StudentListView` with `paginate_by = 10`.
-
-Verified pagination using the existing 23 student records.
-
-| Page | Students displayed | Result range |
-|---|---:|---|
-| Page 1 | 10 | 1–10 |
-| Page 2 | 10 | 11–20 |
-| Page 3 | 3 | 21–23 |
-
-Verified page navigation using page numbers, Next, and Previous links.
-
-**Invalid Page Number Handling**
+### 9.5 Invalid Pagination Handling
 
 The original function-based student list from Task 3 used Django's `get_page()` method, which handles invalid page numbers gracefully.
 
 The class-based `ListView` uses Django's built-in pagination, which returns HTTP 404 for invalid page requests.
 
-The following cases were tested:
+Tested:
 
 - `?page=999` – HTTP 404 because the requested page contains no results.
 - `?page=abc` – HTTP 404 because the page value cannot be converted to an integer.
 
-This is the expected behaviour of Django's built-in `ListView` pagination.
+The course function-based view handles invalid page values by loading the listing page rather than producing a server error.
 
-### 10.4 Browser Verification
+### 9.6 Responsive Dashboard and UI Improvements
 
-Verified the following functionality through the student management frontend:
+Implemented a responsive Student Management System dashboard using Django template inheritance and Tailwind CSS.
+
+Dashboard features include:
+
+- Five statistic cards showing student, department, course, and enrollment counts.
+- Recent student registrations and recent enrollments.
+- Responsive navbar and sidebar navigation.
+- Search, filtering, and pagination across data pages.
+- Consistent styling, status badges, and empty states.
+
+### 9.7 Browser Verification
+
+Verified the following functionality through the frontend:
 
 - Student listing and total student count.
 - Student detail page.
-- Student creation.
-- Student information updating.
+- Student creation and updating.
 - Student deletion with confirmation.
+- Department, course, and enrollment CRUD operations.
 - Search and filtering.
 - Sorting options.
-- Pagination with 10 students per page.
-- Navigation between all three pages.
+- Pagination and page navigation.
 - Invalid pagination handling.
+- Navigation between application pages.
 
-### 10.5 Django System Check
+### 9.8 Django System Check
 
-Executed the following command:
+Executed:
 
 ```bash
 python manage.py check
@@ -488,30 +560,25 @@ python manage.py check
 
 Result: System check identified no issues.
 
-### 10.6 Automated Test Status
+Also checked migration consistency:
+
+```bash
+python manage.py makemigrations --check --dry-run
+```
+
+Result: No changes detected.
+
+### 9.9 Automated Test Status
 
 Executed:
 
 ```bash
-python manage.py test students
+python manage.py test
 ```
 
-Result: `Found 0 test(s)` because no automated tests were defined in `students/tests.py`.
+No automated test cases were defined in the project. Manual browser testing was performed separately and documented in `docs/TESTING.md`.
 
-Browser verification was performed separately to check the functionality of the converted class-based views.
-
-### 11. Week 3 – Final UI Improvements
-
-Implemented a responsive Student Management System dashboard using Django template inheritance and Tailwind CSS.
-
-Dashboard features include:
-- Five statistic cards showing student, department, course, and enrollment counts.
-- Recent student registrations and recent enrollments.
-- Responsive navbar and sidebar navigation.
-- Search, filtering, and pagination across data pages.
-- Consistent styling, status badges, and empty states.
-
-#### Week 3 Dashboard Screenshots
+### Week 3 Dashboard Screenshots
 
 **Desktop View**
 
@@ -520,3 +587,65 @@ Dashboard features include:
 **Mobile View**
 
 ![Week 3 Dashboard Mobile](docs/screenshots/week_3_dashboard_mobile_view.png)
+
+## 10. Challenges, Solutions, and Learning Outcomes
+
+### ORM Query Optimization
+
+Used `select_related()` and `prefetch_related()` to reduce unnecessary database queries when retrieving related records.
+
+### Related Model Queries
+
+Practiced Django relationship lookups using foreign-key relationships and related field names.
+
+### Form Validation
+
+Implemented validation for required fields, duplicate values, email addresses, phone numbers, and future dates.
+
+### Reusable Templates
+
+Used template inheritance and includes to avoid repeating common frontend components.
+
+### Static and Media Files
+
+Configured Django static and media settings and verified static file delivery through WhiteNoise.
+
+### Function-Based and Class-Based Views
+
+Learned to convert function-based views into Django generic class-based views while preserving existing application functionality.
+
+### Search, Filtering, and Pagination
+
+Implemented combined search and filtering, sorting, and pagination while preserving query parameters.
+
+### Responsive UI
+
+Improved frontend usability across mobile, tablet, and desktop screen sizes.
+
+## 11. Testing and Verification
+
+The application was tested through manual browser testing and Django management commands.
+
+The final testing report covers:
+
+1. URL and navigation verification.
+2. CRUD operations.
+3. Foreign-key relationship behaviour.
+4. Form validation.
+5. Profile image uploads.
+6. Static file collection and delivery.
+7. Invalid pagination handling.
+8. Search and filter combinations.
+9. Delete confirmation.
+10. Browser console and server error checks.
+
+See [Final Testing Report](docs/TESTING.md) for the complete testing checklist, results, and notes.
+
+Additional ORM optimization evidence is available in [ORM Shell Log](docs/orm_shell_log.md).
+
+## 12. Known Notes
+
+- Tailwind CSS is integrated through its CDN. Its production-use warning does not affect local functionality.
+- Uploaded media is served through Django's development server when `DEBUG=True`. Production deployment requires separate media storage or web-server configuration.
+- No automated test cases are currently defined; functionality was verified through manual testing.
+- The project uses the Django version pinned in `requirements.txt`. Check that file when setting up the development environment.
